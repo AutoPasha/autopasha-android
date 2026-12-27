@@ -49,8 +49,8 @@ android {
         targetSdk 36
         // Та же пара — в web/lib/android-app.ts (ANDROID_APP.version).
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        versionCode 17
-        versionName '1.8.0'
+        versionCode 18
+        versionName '1.9.0'
 
         // Текст на лету (libapasr.so из android/asr) — только телефонные процессоры.
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
