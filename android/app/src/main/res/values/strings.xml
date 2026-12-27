@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="launcherName">АвтоПаша</string>
+    <string name="shortcut_name_0">Чат</string>
+    <string name="shortcut_name_1">Сессии</string>
+    <string name="shortcut_name_2">Дела</string>
+    <string name="channel_name">Вопросы и ответы сотрудника</string>
+    <string name="channel_desc">Вопросы, из-за которых стоит работа, ответы в разговоре и инциденты</string>
+    <string name="widget_name">Паша</string>
+    <string name="widget_desc">Паша на рабочем столе: что делает, что ждёт вас, голос и задача в одно касание</string>
+    <string name="widget_deals_name">Дела</string>
+    <string name="widget_deals_desc">Открытые дела кольцами: сколько шагов сделано и где ждут вас</string>
+    <string name="widget_voice_name">Голос</string>
+    <string name="widget_voice_desc">Одно касание — и запись задачи Паше уже идёт</string>
+    <string name="widget_waits_name">Ждут вас</string>
+    <string name="widget_waits_desc">Дела, которые стоят из-за вас: касание — сразу в дело</string>
+    <string name="widget_sessions_name">Сейчас идёт</string>
+    <string name="widget_sessions_desc">Над чем Паша работает прямо сейчас и сколько уже идёт</string>
+    <string name="widget_week_name">Готово за неделю</string>
+    <string name="widget_week_desc">Сколько сделано за неделю, по дням</string>
+    <string name="widget_quick_name">Написать Паше</string>
+    <string name="widget_quick_desc">Поле ввода из кабинета на рабочем столе: написать, фото, голос</string>
+    <string name="gallery_title">Виджеты</string>
+    <string name="tile_voice">Паше голосом</string>
+    <string name="shortcut_voice">Задача голосом</string>
+    <string name="share_label">Отправить Паше</string>
+</resources>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Уведомления о вопросах, ответах и инцидентах (опрос NotesJob). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Опрос уведомлений переживает перезагрузку телефона. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Голосовые сообщения в разговоре (нативная запись и WebView). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- 1.6.0: задача голосом прямо с виджета — запись в службе переднего плана (VoiceService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- 1.6.0: короткий отклик пальцу — задача ушла, ответ принят. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Сохранить файл из кабинета в «Загрузки» на Android 7–9. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- Обновление с сайта: приложение ставит новую версию себя через PackageInstaller (Updater.java).
+         Установки из RuStore обновляет сам RuStore, это разрешение там не используется. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Последние фото в «+» чата (1.5.0, Photos.java): спрашиваем только по кнопке в шторке. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- 1.7.0: вход по отпечатку или лицу (AppLock.java). -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/launcherName"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!-- Имя класса прежнее, как у TWA: ярлыки, закреплённые на рабочем столе
+             в 1.0.x, ведут сюда же и продолжают работать после обновления. -->
+        <activity
+            android:name=".LauncherActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="autopasha.ru" android:pathPrefix="/app" />
+            </intent-filter>
+            <!-- «Поделиться → Отправить Паше»: текст, ссылки, снимки и файлы ложатся в чат (с 1.3.0). -->
+            <intent-filter android:label="@string/share_label">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter android:label="@string/share_label">
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Виджет «Паша» на рабочем столе (PashaWidget.java). -->
+        <receiver
+            android:name=".PashaWidget"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_pasha_info" />
+        </receiver>
+
+        <!-- Ещё пять виджетов (1.5.0): общее состояние и нажатия — Widgets.java. -->
+        <receiver
+            android:name=".VoiceWidget"
+            android:exported="true"
+            android:label="@string/widget_voice_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_voice_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WaitsWidget"
+            android:exported="true"
+            android:label="@string/widget_waits_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_waits_info" />
+        </receiver>
+
+        <receiver
+            android:name=".SessionsWidget"
+            android:exported="true"
+            android:label="@string/widget_sessions_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sessions_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WeekWidget"
+            android:exported="true"
+            android:label="@string/widget_week_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_week_info" />
+        </receiver>
+
+        <receiver
+            android:name=".QuickWidget"
+            android:exported="true"
+            android:label="@string/widget_quick_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_info" />
+        </receiver>
+
+        <!-- Ответ установщика на обновление и «приложение заменено» (UpdateReceiver.java). -->
+        <!-- Виджет «Дела» (1.8.0). -->
+        <receiver
+            android:name=".DealsWidget"
+            android:exported="true"
+            android:label="@string/widget_deals_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_deals_info" />
+        </receiver>
+
+        <!-- Экран «Виджеты» и настройка цвета виджета (1.8.0): настройку зовёт лаунчер, поэтому exported. -->
+        <activity
+            android:name=".GalleryActivity"
+            android:exported="true"
+            android:label="@string/gallery_title"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- Кнопка «Паше голосом» в шторке (1.8.0). -->
+        <service
+            android:name=".VoiceTile"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_voice"
+            android:label="@string/tile_voice"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Кнопки уведомлений: ответ вариантом и реплика из шторки (1.8.0). -->
+        <receiver
+            android:name=".NoteActions"
+            android:exported="false" />
+
+        <receiver
+            android:name=".UpdateReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 1.6.0: шторка «Задача Паше» поверх рабочего стола; своя задача, чтобы не трогать окно кабинета. -->
+        <activity
+            android:name=".QuickActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="ru.autopasha.app.quick"
+            android:theme="@style/SheetTheme"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
+
+        <!-- 1.6.0: запись голосовой задачи с виджета, кабинет не открывается. -->
+        <service
+            android:name=".VoiceService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- 1.6.0: ответ на вопрос кнопкой внутри виджета «Ждут вас». -->
+        <receiver
+            android:name=".WidgetActions"
+            android:exported="false" />
+
+        <service
+            android:name=".NotesJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- 1.7.0: очередь сообщений без сети уходит, когда появится связь (Outbox.java). -->
+        <service
+            android:name=".Outbox$Job"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- 1.7.0: Паша — цифровой помощник телефона (PashaAssist.java). Выбирается в
+             «Настройки → Приложения по умолчанию → Цифровой помощник». -->
+        <service
+            android:name=".PashaAssist$Service"
+            android:exported="true"
+            android:label="@string/launcherName"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data
+                android:name="android.voice_interaction"
+                android:resource="@xml/assist_service" />
+            <intent-filter>
+                <action android:name="android.service.voice.VoiceInteractionService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".PashaAssist$Sessions"
+            android:exported="true"
+            android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <service
+            android:name=".PashaAssist$Recognition"
+            android:exported="true"
+            android:label="@string/launcherName">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech"
+                android:resource="@xml/assist_recognition" />
+        </service>
+    </application>
+</manifest>

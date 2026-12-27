@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Виджет «Голос» 1×1: круг с лицом, во время записи — красный «стоп». -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+    <FrameLayout
+        android:layout_width="64dp"
+        android:layout_height="64dp">
+        <ImageView
+            android:id="@+id/v_face"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:contentDescription="@null"
+            android:background="@drawable/k_oval"
+            android:backgroundTint="@color/k_hero"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
+            android:layout_gravity="center" />
+        <ImageView
+            android:id="@+id/v_badge_mic"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="@null"
+            android:src="@drawable/widget_ic_mic"
+            android:tint="@color/k_btn_text"
+            android:padding="5dp"
+            android:background="@drawable/k_oval"
+            android:backgroundTint="@color/k_btn"
+            android:layout_gravity="bottom|end" />
+        <ImageView
+            android:id="@+id/v_rec"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:contentDescription="Стоп и отправить"
+            android:src="@drawable/widget_ic_stop"
+            android:tint="@color/k_btn_text"
+            android:padding="17dp"
+            android:background="@drawable/k_oval"
+            android:backgroundTint="@color/k_rec"
+            android:layout_gravity="center"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/v_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/k_btn_text"
+            android:textSize="11sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text=""
+            android:includeFontPadding="false"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:minWidth="20dp"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:layout_gravity="top|end"
+            android:visibility="gone"
+            android:background="@drawable/k_pill"
+            android:backgroundTint="@color/k_btn" />
+    </FrameLayout>
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp">
+        <TextView
+            android:id="@+id/v_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/k_ink"
+            android:textSize="11sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="Паше"
+            android:includeFontPadding="false"
+            android:fontFamily="sans-serif-medium"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            android:background="@drawable/k_pill"
+            android:backgroundTint="@color/k_paper" />
+        <Chronometer
+            android:id="@+id/v_chrono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/k_btn_text"
+            android:textSize="11sp"
+            android:visibility="gone"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:background="@drawable/k_pill"
+            android:backgroundTint="@color/k_rec" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Нет связи · Паша бежит</title>
+<!--
+  Страница «Нет связи» приложения для Android и запасной вход в игру на сайте.
+
+  В приложении её не грузят по адресу: LauncherActivity читает этот файл и
+  pasha-run.js из APK (assets собираются из web/public/igra) и встраивает
+  скрипт на место строки PASHA_RUN, потому что сети в этот момент нет.
+  Кнопка ведёт на autopasha-retry: — окно перехватывает её и повторяет
+  последний адрес. На сайте та же кнопка ведёт в кабинет.
+-->
+<style>
+html,body{margin:0;height:100%;background:#141110;color:#f6f1ea;font:400 16px/1.45 Onest,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.w{display:flex;flex-direction:column;height:100%;height:100dvh}
+.top{padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 6px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.04em}
+.brand em{font-style:normal;background:#f07a2a;color:#141110;padding:0 .22em .06em;border-radius:.14em}
+h1{margin:14px 0 4px;font-size:26px;line-height:1.1;letter-spacing:-.03em}
+p{margin:0;color:#b3aaa0;font-size:15px}
+.bar{display:flex;align-items:center;gap:10px;padding:12px 20px}
+.st{flex:1;min-width:0;font-weight:600;color:#b3aaa0;font-size:14px}
+.st::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#b3aaa0;margin-right:8px;vertical-align:1px}
+.w.is-back .st{color:#f07a2a}
+.w.is-back .st::before{background:#f07a2a;box-shadow:0 0 10px #f07a2a}
+.go{font-weight:700;font-size:15px;border-radius:999px;padding:12px 20px;text-decoration:none;color:#f6f1ea;border:1.5px solid rgba(255,255,255,.14)}
+.w.is-back .go{background:#f07a2a;color:#141110;border-color:#f07a2a;box-shadow:0 8px 24px -8px rgba(240,122,42,.8)}
+.field{flex:1;min-height:0}
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <div class="top">
+    <span class="brand">авто<em>паша</em></span>
+    <h1>Нет связи с кабинетом</h1>
+    <p>Дела и переписка на месте, сотрудник работает и без вашего телефона. Пока ждём сеть, помогите Паше закрыть дела.</p>
+  </div>
+  <div class="bar">
+    <span class="st" id="st" aria-live="polite">Жду сеть</span>
+    <a class="go" id="go" href="autopasha-retry:">Повторить</a>
+  </div>
+  <div class="field" id="field"></div>
+</div>
+<script src="pasha-run.js"></script>
+<script>
+(function () {
+  var w = document.getElementById('w'), st = document.getElementById('st'), go = document.getElementById('go');
+  // В приложении адрес страницы — app-offline (LauncherActivity.OFFLINE_BASE),
+  // на сайте — /igra/: там повторять нечего, кнопка ведёт в кабинет.
+  var inApp = /\/app-offline/.test(location.pathname);
+  if (!inApp) go.href = '/app';
+  // Сразу «жду сеть», даже если телефон считает себя в сети: страница
+  // открылась потому, что кабинет не ответил, а Wi-Fi без интернета для
+  // navigator.onLine — тоже «в сети». Вернулась — узнаём по событию.
+  function net(e) {
+    var on = e.type === 'online';
+    w.classList.toggle('is-back', on);
+    st.textContent = on ? 'Связь вернулась' : 'Жду сеть';
+    go.textContent = on ? 'В кабинет' : 'Повторить';
+  }
+  window.addEventListener('online', net);
+  window.addEventListener('offline', net);
+  // Ссылка на игру нужна проверке на стенде (бот жмёт прыжок по peek()).
+  if (window.PashaRun) window.pashaRunGame = window.PashaRun.mount(document.getElementById('field'));
+})();
+</script>
+</body>
+</html>

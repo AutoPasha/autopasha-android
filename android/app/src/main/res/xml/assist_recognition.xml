@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1.7.0: пустая служба распознавания для списка помощников (PashaAssist.Recognition). -->
+<recognition-service xmlns:android="http://schemas.android.com/apk/res/android" />

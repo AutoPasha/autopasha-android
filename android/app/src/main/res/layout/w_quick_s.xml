@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Виджет «Написать Паше»: поле ввода кабинета на рабочем столе. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/e_bar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/k_pill"
+        android:backgroundTint="@color/k_paper"
+        android:layout_gravity="center_vertical"
+        android:gravity="center_vertical"
+        android:paddingLeft="8dp"
+        android:paddingRight="7dp"
+        android:orientation="horizontal">
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+        <ImageView
+            android:id="@+id/e_field"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Новая задача"
+            android:src="@drawable/widget_plus"
+            android:tint="@color/k_ink"
+            android:padding="10dp"
+            android:background="@drawable/k_oval"
+            android:backgroundTint="@color/k_soft"
+            android:layout_marginStart="6dp" />
+        <FrameLayout
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp">
+            <ImageView
+                android:id="@+id/e_mic"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Задача голосом"
+                android:src="@drawable/widget_ic_mic"
+                android:tint="@color/k_on_bright"
+                android:padding="11dp"
+                android:background="@drawable/k_oval"
+                android:backgroundTint="@color/k_hero" />
+            <ImageView
+                android:id="@+id/e_rec"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Стоп и отправить"
+                android:src="@drawable/widget_ic_stop"
+                android:tint="@color/k_btn_text"
+                android:padding="11dp"
+                android:background="@drawable/k_oval"
+                android:backgroundTint="@color/k_rec"
+                android:visibility="gone" />
+        </FrameLayout>
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>

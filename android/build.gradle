@@ -1,0 +1,22 @@
+// Приложение кабинета для Android — своё окно на WebView, без сторонних библиотек.
+// До 1.1.0 проект генерировал Bubblewrap (TWA); теперь он пишется руками, см. README.md.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.9.1'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

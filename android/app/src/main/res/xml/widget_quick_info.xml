@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 4×1 по умолчанию. Обновляет опрос уведомлений (NotesJob), не система.
+     Долгое нажатие → настройка: цвета (GalleryActivity). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_quick_desc"
+    android:initialLayout="@layout/widget_preview_quick"
+    android:configure="ru.autopasha.app.GalleryActivity"
+    android:minWidth="250dp"
+    android:minHeight="50dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:maxResizeWidth="420dp"
+    android:maxResizeHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:previewImage="@drawable/widget_preview_quick"
+    android:previewLayout="@layout/widget_preview_quick"
+    android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

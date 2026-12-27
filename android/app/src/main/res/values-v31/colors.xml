@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.8.0: стиль «под обои» (Android 12+, Material You): те же роли, что у
+         k_*, но тона берутся из обоев. Яркие плитки — светлые тона акцентов,
+         чернила на них тёмные в обеих темах. -->
+    <color name="wd_hero">@android:color/system_accent1_200</color>
+    <color name="wd_paper">@android:color/system_neutral1_50</color>
+    <color name="wd_soft">@android:color/system_accent2_100</color>
+    <color name="wd_done">@android:color/system_accent3_200</color>
+    <color name="wd_talk">@android:color/system_accent2_200</color>
+    <color name="wd_btn">@android:color/system_accent1_800</color>
+    <color name="wd_btn_text">@android:color/system_accent1_50</color>
+    <color name="wd_on_bright">@android:color/system_neutral1_900</color>
+    <color name="wd_on_bright2">@android:color/system_accent2_800</color>
+    <color name="wd_ink">@android:color/system_neutral1_900</color>
+    <color name="wd_ink2">@android:color/system_neutral2_700</color>
+    <color name="wd_accent">@android:color/system_accent1_600</color>
+</resources>

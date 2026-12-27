@@ -1,0 +1,107 @@
+apply plugin: 'com.android.application'
+
+// Ключ подписи — android/signing/autopasha-release.jks (alias autopasha), в git не лежит.
+// Пароль — переменная AP_KEYSTORE_PASS (копия ключа и пароля — в хранилище доступов
+// сотрудника: android_keystore_b64, android_keystore_pass). Без них собирается только debug.
+def keystoreFile = rootProject.file('signing/autopasha-release.jks')
+def keystorePass = System.getenv('AP_KEYSTORE_PASS')
+
+// Модели распознавания (33 МБ) в git не лежат: gradle берёт их из tinyasr по
+// закреплённой ревизии, сверяет сумму и кладёт в APK распакованными.
+def asrRev = '39021c5372df3d311c9968583c60331e03ab097b'
+def asrAssets = layout.buildDirectory.dir('asr-assets').get().asFile
+def asrModels = tasks.register('asrModels') {
+    def models = [
+        'en-ru-uk.tzf'   : '5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53',
+        'silero_vad.onnx': '4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13',
+    ]
+    def cache = rootProject.file('asr/.cache/models')
+    inputs.property('rev', asrRev)
+    inputs.property('models', models)
+    outputs.dir(asrAssets)
+    doLast {
+        cache.mkdirs()
+        def out = new File(asrAssets, 'asr')
+        out.mkdirs()
+        models.each { name, sum ->
+            def gz = new File(cache, name + '.gz')
+            def sha = { File f -> java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+            if (!gz.exists() || sha(gz) != sum) {
+                new URL("https://raw.githubusercontent.com/dkaraush/tinyasr/${asrRev}/models/${name}.gz")
+                    .withInputStream { i -> gz.withOutputStream { o -> o << i } }
+                if (sha(gz) != sum) throw new GradleException("asr: сумма ${name}.gz не сошлась")
+            }
+            new File(out, name).withOutputStream { o ->
+                new java.util.zip.GZIPInputStream(gz.newInputStream()).withStream { i -> o << i }
+            }
+        }
+    }
+}
+tasks.named('preBuild') { dependsOn asrModels }
+
+android {
+    namespace 'ru.autopasha.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'ru.autopasha.app'
+        minSdk 24
+        targetSdk 36
+        // Та же пара — в web/lib/android-app.ts (ANDROID_APP.version).
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionCode 17
+        versionName '1.8.0'
+
+        // Текст на лету (libapasr.so из android/asr) — только телефонные процессоры.
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists() && keystorePass) {
+                storeFile keystoreFile
+                storePassword keystorePass
+                keyAlias 'autopasha'
+                keyPassword keystorePass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Без R8: библиотек нет, выигрыш в размере копеечный, а 1.0.0 упала
+            // ровно на расхождении того, что выкинуто, и того, что ждёт манифест.
+            minifyEnabled false
+            signingConfig keystoreFile.exists() && keystorePass ? signingConfigs.release : null
+        }
+    }
+
+    // Игра «Паша бежит» для страницы «Нет связи» (LauncherActivity.offlinePage):
+    // один и тот же файл у сайта без сети и у приложения, копии нет.
+    sourceSets {
+        main {
+            assets.srcDirs += ['../../web/public/igra', asrAssets]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // 1.18.0 (1.7.0): быстрый старт WebView в фоне (startUpWebView), ключи доступа (WebAuthn).
+    implementation 'androidx.webkit:webkit:1.18.0'
+    // 1.7.2: ключ доступа через Credential Manager телефона (Passkeys.java).
+    implementation 'androidx.credentials:credentials:1.5.0'
+    // 1.7.0: профиль запуска (src/main/baseline-prof.txt) ставится и при установке APK с сайта, не только из магазина.
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+}

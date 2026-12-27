@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.8.0: тёмная тема в цветах кабинета: яркие плитки остаются яркими
+         (как в самом кабинете), бумага и чернила переворачиваются. -->
+    <color name="k_paper">#231C17</color>
+    <color name="k_soft">#362C24</color>
+    <color name="k_ink">#FFF3E6</color>
+    <color name="k_ink2">#C9BAAC</color>
+    <color name="k_accent">#FF8A45</color>
+    <!-- Тёмная кнопка на тёмной карточке пропадала: ночью кнопка светлая. -->
+    <color name="k_btn">#FFF3E6</color>
+    <color name="k_btn_text">#17120D</color>
+
+    <color name="g_paper">#C2231C17</color>
+    <color name="g_soft">#33FFFFFF</color>
+
+    <color name="w_text">#FFF3E6</color>
+    <color name="w_text2">#C9BAAC</color>
+    <color name="w_hot">#FF7B2E</color>
+    <color name="w_hot_hi">#FFA36B</color>
+    <color name="w_hot_lo">#E85A06</color>
+    <color name="w_on_hot">#17120D</color>
+</resources>

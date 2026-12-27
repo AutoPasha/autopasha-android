@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Края как у системных виджетов: радиус берёт лаунчер телефона, внутренний — он же минус отступ. -->
+    <dimen name="w_radius">@android:dimen/system_app_widget_background_radius</dimen>
+    <dimen name="w_radius_in">@android:dimen/system_app_widget_inner_radius</dimen>
+</resources>

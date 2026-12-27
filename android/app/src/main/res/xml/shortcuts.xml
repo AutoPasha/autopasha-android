@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1.5.0: долгое нажатие на значок → «Задача голосом», запись начинается сама. -->
+    <shortcut android:shortcutId="voice" android:enabled="true" android:icon="@drawable/shortcut_voice"
+        android:shortcutShortLabel="@string/shortcut_voice" android:shortcutLongLabel="@string/shortcut_voice">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="ru.autopasha.app"
+            android:targetClass="ru.autopasha.app.LauncherActivity" android:data="https://autopasha.ru/app/talk?voice=1" />
+    </shortcut>
+    <shortcut android:shortcutId="shortcut0" android:enabled="true" android:icon="@drawable/shortcut_0"
+        android:shortcutShortLabel="@string/shortcut_name_0" android:shortcutLongLabel="@string/shortcut_name_0">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="ru.autopasha.app"
+            android:targetClass="ru.autopasha.app.LauncherActivity" android:data="https://autopasha.ru/app/talk" />
+    </shortcut>
+    <shortcut android:shortcutId="shortcut1" android:enabled="true" android:icon="@drawable/shortcut_1"
+        android:shortcutShortLabel="@string/shortcut_name_1" android:shortcutLongLabel="@string/shortcut_name_1">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="ru.autopasha.app"
+            android:targetClass="ru.autopasha.app.LauncherActivity" android:data="https://autopasha.ru/app/sessions" />
+    </shortcut>
+    <shortcut android:shortcutId="shortcut2" android:enabled="true" android:icon="@drawable/shortcut_2"
+        android:shortcutShortLabel="@string/shortcut_name_2" android:shortcutLongLabel="@string/shortcut_name_2">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="ru.autopasha.app"
+            android:targetClass="ru.autopasha.app.LauncherActivity" android:data="https://autopasha.ru/app/work" />
+    </shortcut>
+</shortcuts>

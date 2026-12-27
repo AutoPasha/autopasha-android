@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Шторка «Задача Паше» поверх рабочего стола (1.6.0, QuickActivity): текст или голос, кабинет не открывается. -->
+<!-- Прокрутка снаружи: с клавиатурой на маленьком экране шторка выше окна, и без
+     неё верх (заголовок, подсказки) уходил за край — прогон 1.6.0 на Pixel 6. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/s_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never">
+
+<FrameLayout
+    android:id="@+id/s_scrim"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/s_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/sheet_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingTop="10dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="18dp">
+
+        <View
+            android:layout_width="36dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/sheet_handle" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/s_avatar"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:contentDescription="@null"
+                android:src="@mipmap/ic_launcher" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/s_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Задача Паше"
+                    android:textColor="#F7F4EF"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/s_sub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Возьмёт сразу, ответ придёт в кабинет"
+                    android:textColor="#8C847C"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/s_close"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/sheet_round"
+                android:contentDescription="Закрыть"
+                android:padding="9dp"
+                android:src="@drawable/widget_ic_close" />
+        </LinearLayout>
+
+        <!-- Текст задачи. -->
+        <FrameLayout
+            android:id="@+id/s_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp">
+
+            <EditText
+                android:id="@+id/s_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/sheet_field"
+                android:gravity="top|start"
+                android:hint="Что сделать? Например: ответь лиду с сайта"
+                android:imeOptions="actionSend|flagNoExtractUi"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="6"
+                android:minHeight="96dp"
+                android:padding="14dp"
+                android:textColor="#F7F4EF"
+                android:textColorHint="#6E665F"
+                android:textSize="16sp" />
+
+            <!-- Запись голоса: волна громкости и время, вместо поля. -->
+            <LinearLayout
+                android:id="@+id/s_rec"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:background="@drawable/sheet_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:visibility="gone">
+
+                <ru.autopasha.app.LevelView
+                    android:id="@+id/s_level"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1" />
+
+                <Chronometer
+                    android:id="@+id/s_timer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="#F7F4EF"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Готово: галочка вырастает и шторка уезжает. -->
+            <LinearLayout
+                android:id="@+id/s_done"
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/s_done_i"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/widget_voice_ok"
+                    android:contentDescription="@null"
+                    android:padding="12dp"
+                    android:src="@drawable/widget_ic_check_dark" />
+
+                <TextView
+                    android:id="@+id/s_done_t"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Паша взял задачу"
+                    android:textColor="#F7F4EF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/s_chips_wrap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/s_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/s_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#F0624D"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/s_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/s_mic"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/sheet_round"
+                android:contentDescription="Голосом"
+                android:padding="12dp"
+                android:src="@drawable/widget_ic_mic" />
+
+            <TextView
+                android:id="@+id/s_open"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="Открыть разговор"
+                android:textColor="#B3ACA4"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/s_send"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:background="@drawable/sheet_send"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp">
+
+                <ProgressBar
+                    android:id="@+id/s_spin"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginEnd="8dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="#2A1D14"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/s_send_t"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Отправить"
+                    android:textColor="#2A1D14"
+                    android:textSize="15sp" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/widget_ic_send" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
+</ScrollView>

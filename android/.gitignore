@@ -1,0 +1,11 @@
+signing/
+build/
+app/build/
+.gradle/
+*.apk
+*.aab
+*.idsig
+manifest-checksum.txt
+store_icon.png
+local.properties
+asr/.cache/

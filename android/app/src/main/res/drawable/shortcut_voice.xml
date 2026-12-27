@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ярлык «Задача голосом»: тёплый круг и микрофон, как у виджета «Голос». -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/widget_voice_bg" />
+    <item android:drawable="@drawable/widget_ic_mic_dark" android:bottom="12dp" android:left="12dp" android:right="12dp" android:top="12dp" />
+</layer-list>

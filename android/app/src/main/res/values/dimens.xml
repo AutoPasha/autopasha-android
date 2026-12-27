@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Скругление виджетов: до Android 12 — своё, с 12 — системное (values-v31). -->
+    <dimen name="w_radius">24dp</dimen>
+    <dimen name="w_radius_in">16dp</dimen>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Заставка до Android 12: фон кабинета и значок посередине, пока поднимается WebView.
+     С Android 12 заставку рисует система (values-v31/styles.xml). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/bg" />
+    <!-- Не <bitmap>: на Android 8–11 @mipmap/ic_launcher — адаптивная иконка, а не картинка,
+         и <bitmap> с ней не открывал окно вовсе (прогон 1.3.0 на Android 11, 05.12). -->
+    <item android:width="96dp" android:height="96dp" android:gravity="center"
+        android:drawable="@mipmap/ic_launcher" />
+</layer-list>

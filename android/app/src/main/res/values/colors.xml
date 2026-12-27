@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Фон кабинета: окно не мигает белым, пока грузится страница. -->
+    <color name="bg">#141210</color>
+    <color name="shortcut_background">#F5F5F5</color>
+
+    <!-- 1.8.0: палитра нового кабинета «Паша в центре» (web/components/pc/pc.css):
+         сливочная бумага, морковный, жёлтый «готово», бирюзовый «разговор»,
+         чернила. Роли k_* красят виджеты в стиле «как в кабинете», w_* — шторку
+         «Задача Паше». Тёмная — values-night, цвета обоев — wd_* в values-v31,
+         стекло — g_*. -->
+    <color name="k_hero">#FF6A13</color>
+    <color name="k_paper">#FFFAF3</color>
+    <color name="k_soft">#F1E0D0</color>
+    <color name="k_done">#FFC83D</color>
+    <color name="k_talk">#7DB9BE</color>
+    <color name="k_btn">#17120D</color>
+    <color name="k_btn_text">#FFFAF3</color>
+    <color name="k_on_bright">#17120D</color>
+    <color name="k_on_bright2">#4A2408</color>
+    <color name="k_ink">#17120D</color>
+    <color name="k_ink2">#5E5148</color>
+    <color name="k_accent">#E85A06</color>
+    <color name="k_rec">#E5383B</color>
+
+    <color name="g_hero">#D9FF6A13</color>
+    <color name="g_paper">#C2FFFAF3</color>
+    <color name="g_soft">#8CFFFFFF</color>
+    <color name="g_done">#D9FFC83D</color>
+    <color name="g_talk">#D97DB9BE</color>
+
+    <color name="w_text">#17120D</color>
+    <color name="w_text2">#5E5148</color>
+    <color name="w_hot">#FF6A13</color>
+    <color name="w_hot_hi">#FF8A45</color>
+    <color name="w_hot_lo">#D9520A</color>
+    <color name="w_on_hot">#17120D</color>
+</resources>

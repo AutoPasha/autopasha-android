@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Виджет «Готово за неделю» 2×2: число и столбики. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/k_card"
+    android:backgroundTint="@color/k_done"
+    android:padding="12dp"
+    android:clipToOutline="true"
+    android:orientation="vertical">
+    <ImageView
+        android:id="@+id/k_num"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:tint="@color/k_on_bright"
+        android:adjustViewBounds="true"
+        android:scaleType="fitStart" />
+    <ImageView
+        android:id="@+id/k_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@null"
+        android:tint="@color/k_on_bright"
+        android:adjustViewBounds="true"
+        android:scaleType="fitStart"
+        android:layout_marginTop="1dp" />
+    <ImageView
+        android:id="@+id/k_bars"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:tint="@color/k_on_bright"
+        android:layout_weight="1"
+        android:scaleType="fitEnd"
+        android:paddingTop="8dp" />
+</LinearLayout>
